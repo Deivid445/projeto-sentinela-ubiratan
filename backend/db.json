@@ -1,0 +1,31 @@
+{
+  "usuarios": [
+    {
+      "usuario": "triagem",
+      "senha": "123",
+      "tipo": "triagem"
+    },
+    {
+      "usuario": "medico",
+      "senha": "123",
+      "tipo": "medico"
+    },
+    {
+      "usuario": "atendimento",
+      "senha": "123",
+      "tipo": "atendimento"
+    }
+  ],
+  "pacientes": [],
+  "triagens": [],
+  "consultas": [],
+  "tv_chamada": null,
+  "tv_historico": [],
+  "medicacoesCadastradas": [
+    "Paracetamol 500mg",
+    "Dipirona 1g",
+    "Ibuprofeno 600mg",
+    "Amoxicilina 500mg",
+    "Soro Fisiológico"
+  ]
+}

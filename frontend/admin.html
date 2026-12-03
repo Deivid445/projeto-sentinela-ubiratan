@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Cadastro Simples</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="admin-container">
+        <a href="index.html" style="text-decoration:none;
+         color: #3498db;
+        font-size:14px; display: inline-block; 
+        margin-bottom: 12px;">Voltar para o Login</a>
+        <h2>Cadastro Usuário</h2>
+
+    <form id="formUsuario">
+        <input type="text" id="Usuario" placeholder="Nome de Usuario (Login)" required>
+        
+        <!-- Adicionado campo de senha para corresponder ao script JS -->
+        <input type="password" id="Senha" placeholder="Senha" required>
+
+         <select id="Tipo" required>
+            <option value="">Selecionar o Setor</option>
+            <option value="Atendimento">Atendimento</option>
+            <option value="Medicações">Medicações</option>
+            <option value="Médico">Médico</option>
+        </select>
+
+        <button type="submit">Cadastrar Usuario</button>
+    </form>
+
+    <!-- Corrigido o erro de sintaxe do CSS na tag hr -->
+    <hr style="border: 0; border-top: 1px solid #ccc; margin: 20px 0;">
+
+    <h2>Usuarios de cadastro</h2>
+    <div id="listaUsuarios">
+    </div>
+
+    <script> 
+        document.getElementById("formUsuario").addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            const usuario = document.getElementById("Usuario").value;
+            const senha = document.getElementById("Senha").value;
+            const tipo = document.getElementById("Tipo").value;
+
+            fetch("/usuarios", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ usuario, senha, tipo })
+            })
+            .then(res => res.json())
+            .then(dados => {
+                if (dados.erro) {
+                    alert("Erro: " + dados.erro);
+                } else {
+                    alert("Usuario cadastrado com sucesso!");
+                    document.getElementById("formUsuario").reset();
+                    carregarUsuarios(); // Corrigido de listarUsuarios para carregarUsuarios
+                }
+            });
+        });
+
+        function carregarUsuarios() {
+            fetch("/usuarios")
+                .then(res => res.json())
+                .then(dados => {
+                    const div = document.getElementById("listaUsuarios");
+                    div.innerHTML = "";
+
+                    // Alterado de 'usuarios' para 'dados' (que é o que vem da API)
+                    dados.forEach(u => {
+                        div.innerHTML += `
+                            <div class="usuario">
+                                <p>Usuario: ${u.usuario}</p>
+                                <p>Tipo: ${u.tipo}</p>
+                            </div>
+                        `;
+                    });
+                });
+        }
+
+        carregarUsuarios();
+
+    </script>
+
+</body>
+</html>

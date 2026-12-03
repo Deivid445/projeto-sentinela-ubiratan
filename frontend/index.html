@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Hospitalar - Login</title>
+    <style>
+        /* Reset básico e tipografia */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #0284c7 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Container do Login (Card) */
+        .container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 400px;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.15);
+            text-align: center;
+            border-top: 6px solid #0284c7; /* Detalhe azul hospitalar */
+        }
+
+        /* Título */
+        .container h2 {
+            color: #0f172a;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* Campos de entrada (Inputs) */
+        .input-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+
+        .container input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #1e293b;
+            outline: none;
+            transition: all 0.25s ease-in-out;
+            background-color: #f8fafc;
+        }
+
+        .container input::placeholder {
+            color: #94a3b8;
+        }
+
+        .container input:focus {
+            border-color: #0284c7;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
+        }
+
+        /* Botão de Entrar */
+        .container button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            background-color: #0284c7;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        }
+
+        .container button:hover {
+            background-color: #0369a1;
+        }
+
+        .container button:active {
+            transform: scale(0.98);
+        }
+
+        /* Responsividade simples */
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🏥 Sistema Hospitalar</h2>
+    
+    <div class="input-group">
+        <label for="usuario">Usuário</label>
+        <input id="usuario" type="text" placeholder="Digite seu usuário">
+    </div>
+
+    <div class="input-group">
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" placeholder="Digite sua senha">
+    </div>
+
+    <button onclick="login()">Entrar</button>
+</div>
+
+<script>
+function login() {
+    const usuarioVal = document.getElementById("usuario").value;
+    const senhaVal = document.getElementById("senha").value;
+
+    fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            usuario: usuarioVal,
+            senha: senhaVal
+        })
+    })
+    .then(async r => {
+        const data = await r.json();
+        if (!r.ok) {
+            throw new Error(data.erro || "Usuário ou senha incorretos");
+        }
+        return data;
+    })
+    .then(data => {
+        // Padronizando para ler minúsculo ou maiúsculo vindo do banco/servidor
+        const tipo = (data.tipo || "").toLowerCase();
+
+        if (tipo === "atendimento") location.href = "atendimento.html";
+        else if (tipo === "medicações" || tipo === "medicacoes") location.href = "medicacoes.html";
+        else if (tipo === "médico" || tipo === "medico") location.href = "medico.html";
+        else alert("Perfil de usuário não identificado.");
+    })
+    .catch(err => {
+        alert(err.message || "Usuário ou senha incorretos / perfil não identificado.");
+    });
+}
+
+// Atalho secreto: Ctrl + Alt + A redireciona para admin.html
+window.addEventListener("keydown", function (e) {
+    if (e.ctrlKey && e.altKey && (e.key === "a" || e.key === "A")) {
+        e.preventDefault();
+        window.location.href = "admin.html";
+    }
+});
+</script>
+
+</body>
+</html>
